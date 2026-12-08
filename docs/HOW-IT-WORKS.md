@@ -79,12 +79,22 @@ interrupt endpoint` and never creates a `/dev/hidraw` node. WebHID only sees hid
 interfaces, so a browser can't reach the bootloader on Linux. `bridge.py` runs sinowisp (raw USB) instead. `web/isp.js`
 contains the same protocol over WebHID for platforms where the OS binds the bootloader; it is untested on hardware.
 
-### Unexplored: the vendor driver channel
+### The vendor feature reports (application mode, interface 1)
 
-The application's HID descriptor also exposes vendor feature reports 9 (504 bytes = 126 × 4, the size of the keymap),
-10 (41), 11 (126) and 12 (1920). That is almost certainly how the manufacturer's Windows tool remaps keys without an
-ISP flash. A raw read of report 9 returned zeros, so the protocol (probably a command sequence on report 5/10) is not
-decoded yet. Contributions welcome.
+The application's HID descriptor exposes vendor feature reports 5, 9, 10, 11 and 12. Findings (reports 9 and 10 were
+confirmed on hardware, the rest from the disassembly):
+
+| Report | Size | Direction | What it does |
+|---|---|---|---|
+| 5 | 5 | set | command byte; `0x75` makes the application jump to the bootloader. |
+| 9 | 504 | get / set | **live keymap override in RAM**: 126 × `[type, modifiers, key1, key2]`, same layout and index (`col*6+row`) as the flash table. A write takes effect immediately and is *volatile*: the flash is untouched and the table is zeroed again by a reboot. Verified: writing a copy of the keymap with `Z` changed to `X` made `Z` type `x`. |
+| 10 | 41 | get / set | lighting/mode settings (effect and parameters); mirrors the saved-settings page at `0x6D7A`. |
+| 11 | 126 | set | one byte per key, probably per-key lighting. Not decoded. |
+| 12 | 1920 | set | not decoded (macros / animations?). |
+
+The permanent keymap (flash `0x6A00`) can only be changed through the ISP bootloader; report 9 gives a no-flash,
+non-persistent way to try a layout. Still open: whether the Fn layer follows the RAM table, how all-zero entries
+fall back to flash, and whether the vendor tool re-sends its table on every start.
 
 ## Reproducing the analysis
 
