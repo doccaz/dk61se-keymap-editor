@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14161a"/><stop offset="1" stop-color="#1b2433"/></linearGradient>
+<radialGradient id="glow" cx=".78" cy=".85" r=".6"><stop offset="0" stop-color="#4da3ff" stop-opacity=".22"/><stop offset="1" stop-color="#4da3ff" stop-opacity="0"/></radialGradient></defs><rect width="1280" height="320" fill="url(#bg)"/><rect width="1280" height="320" fill="url(#glow)"/><text x="48" y="124" font-size="44" font-weight="800" fill="#e6e8eb" font-family="DejaVu Sans, Noto Sans, sans-serif">DK61SE <tspan fill="#4da3ff">Keymap Editor</tspan></text>
+<text x="50" y="170" font-size="21" fill="#c3c8d0" font-family="DejaVu Sans, Noto Sans, sans-serif">Arrows on the base layer · Fn layer fully editable</text>
+<text x="50" y="204" font-size="21" fill="#c3c8d0" font-family="DejaVu Sans, Noto Sans, sans-serif">Read, edit and flash from your browser</text>
+<text x="50" y="248" font-size="16" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif">Reverse-engineered Sinowealth firmware · no QMK port needed</text>
+<rect x="772.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="785.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Esc</text>
+<rect x="804.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="817.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">1</text>
+<rect x="836.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="849.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">2</text>
+<rect x="868.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="881.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">3</text>
+<rect x="900.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="913.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">4</text>
+<rect x="932.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="945.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">5</text>
+<rect x="964.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="977.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">6</text>
+<rect x="996.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1009.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">7</text>
+<rect x="1028.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1041.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">8</text>
+<rect x="1060.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1073.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">9</text>
+<rect x="1092.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1105.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">0</text>
+<rect x="1124.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1137.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">-</text>
+<rect x="1156.0" y="76.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1169.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">=</text>
+<rect x="1188.0" y="76.0" width="58.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1217.0" y="92.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Bksp</text>
+<rect x="772.0" y="108.0" width="42.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="793.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Tab</text>
+<rect x="820.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="833.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Q</text>
+<rect x="852.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="865.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">W</text>
+<rect x="884.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="897.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">E</text>
+<rect x="916.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="929.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">R</text>
+<rect x="948.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="961.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">T</text>
+<rect x="980.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="993.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Y</text>
+<rect x="1012.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1025.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">U</text>
+<rect x="1044.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1057.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">I</text>
+<rect x="1076.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1089.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">O</text>
+<rect x="1108.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1121.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">P</text>
+<rect x="1140.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1153.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">[</text>
+<rect x="1172.0" y="108.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1185.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">]</text>
+<rect x="1204.0" y="108.0" width="42.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1225.0" y="124.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">\</text>
+<rect x="772.0" y="140.0" width="50.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="797.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Caps</text>
+<rect x="828.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="841.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">A</text>
+<rect x="860.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="873.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">S</text>
+<rect x="892.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="905.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">D</text>
+<rect x="924.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="937.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">F</text>
+<rect x="956.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="969.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">G</text>
+<rect x="988.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1001.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">H</text>
+<rect x="1020.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1033.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">J</text>
+<rect x="1052.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1065.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">K</text>
+<rect x="1084.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1097.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">L</text>
+<rect x="1116.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1129.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">;</text>
+<rect x="1148.0" y="140.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1161.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">'</text>
+<rect x="1180.0" y="140.0" width="66.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1213.0" y="156.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Enter</text>
+<rect x="772.0" y="172.0" width="66.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="805.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Shift</text>
+<rect x="844.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="857.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Z</text>
+<rect x="876.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="889.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">X</text>
+<rect x="908.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="921.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">C</text>
+<rect x="940.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="953.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">V</text>
+<rect x="972.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="985.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">B</text>
+<rect x="1004.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1017.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">N</text>
+<rect x="1036.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1049.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">M</text>
+<rect x="1068.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1081.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">,</text>
+<rect x="1100.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1113.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">.</text>
+<rect x="1132.0" y="172.0" width="26.0" height="26.0" rx="4.5" fill="#1f5fae" stroke="#4da3ff" stroke-width="2"/>
+<text x="1145.0" y="190.6" text-anchor="middle" font-size="16" fill="#fff" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="700">↑</text>
+<rect x="1164.0" y="172.0" width="82.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1205.0" y="188.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Shift</text>
+<rect x="772.0" y="204.0" width="34.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="789.0" y="220.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Ctrl</text>
+<rect x="812.0" y="204.0" width="34.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="829.0" y="220.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Win</text>
+<rect x="852.0" y="204.0" width="34.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<text x="869.0" y="220.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Alt</text>
+<rect x="892.0" y="204.0" width="194.0" height="26.0" rx="4.5" fill="#232833" stroke="#3a4152" stroke-width="1.2"/>
+<rect x="1092.0" y="204.0" width="34.0" height="26.0" rx="4.5" fill="#1f5fae" stroke="#4da3ff" stroke-width="2"/>
+<text x="1109.0" y="222.6" text-anchor="middle" font-size="16" fill="#fff" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="700">←</text>
+<rect x="1132.0" y="204.0" width="34.0" height="26.0" rx="4.5" fill="#1f5fae" stroke="#4da3ff" stroke-width="2"/>
+<text x="1149.0" y="222.6" text-anchor="middle" font-size="16" fill="#fff" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="700">↓</text>
+<rect x="1172.0" y="204.0" width="34.0" height="26.0" rx="4.5" fill="#1f5fae" stroke="#4da3ff" stroke-width="2"/>
+<text x="1189.0" y="222.6" text-anchor="middle" font-size="16" fill="#fff" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="700">→</text>
+<rect x="1212.0" y="204.0" width="34.0" height="26.0" rx="4.5" fill="#1a1d23" stroke="#3a4152" stroke-width="1.2"/>
+<text x="1229.0" y="220.4" text-anchor="middle" font-size="10" fill="#8b93a1" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="500">Fn</text></svg>

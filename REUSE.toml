@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "dk61se-keymap-editor"
+SPDX-PackageSupplier = "doccaz"
+SPDX-PackageDownloadLocation = "https://github.com/doccaz/dk61se-keymap-editor"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 doccaz"
+SPDX-License-Identifier = "Apache-2.0"

@@ -1,0 +1,6 @@
+# Let the logged-in user talk to the DK61SE (normal mode, hidraw + raw USB) and its Sinowealth ISP bootloader (raw USB only:
+# the bootloader has no interrupt endpoint, so Linux never creates a hidraw node for it). Name must sort before 73-seat-late.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="013b", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="258a", ATTR{idProduct}=="013b", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0603", ATTR{idProduct}=="1020", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0603", ATTR{idProduct}=="1021", TAG+="uaccess"

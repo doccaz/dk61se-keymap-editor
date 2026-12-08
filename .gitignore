@@ -1,0 +1,9 @@
+node_modules/
+*.hex
+*.bin
+*.ihx
+!test/fixtures/.keep
+# firmware dumps are vendor firmware: keep your own backups out of the repo
+dumps/
+__pycache__/
+.DS_Store

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DK61SE keymap editor &amp; flasher</title>
+<style>
+  :root { --bg:#14161a; --panel:#1d2026; --line:#2e333c; --fg:#e6e8eb; --dim:#8b93a1; --acc:#4da3ff; --warn:#ffb454; --bad:#ff6b6b; --ok:#5fd38d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+  header { padding:14px 22px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; } h2 { font-size:13px; margin:0 0 10px; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
+  .sub { color:var(--dim); } main { max-width:1100px; margin:0 auto; padding:18px; display:grid; gap:16px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  button { background:#2b3140; color:var(--fg); border:1px solid #3a4152; border-radius:7px; padding:7px 12px; font:inherit; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--acc); } button:disabled { opacity:.45; cursor:not-allowed; }
+  button.primary { background:#1f5fae; border-color:#2f7fe0; } button.danger { background:#7a2430; border-color:#b0384a; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .banner { padding:10px 12px; border-radius:8px; border:1px solid; margin-bottom:12px; }
+  .banner.ok { border-color:#245a3a; background:#142a1d; color:#b6f0cc; } .banner.warn { border-color:#7a5a24; background:#2a2314; color:#ffd9a0; } .banner.bad { border-color:#7a2430; background:#2b1519; color:#ffb3bb; }
+  #kb { display:flex; flex-direction:column; gap:5px; overflow-x:auto; padding:4px 0 10px; user-select:none; }
+  .krow { display:flex; gap:5px; } .gap { flex:none; }
+  .key { flex:none; height:58px; border:1px solid #3a4152; background:#262b35; border-radius:7px; padding:5px 6px; cursor:pointer; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
+  .key .b { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .key .f { font-size:11px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .key.mod { border-color:var(--warn); } .key.mod .f { color:#ffd9a0; } .key.sel { outline:2px solid var(--acc); } .key.fnkey { background:#1a1d23; cursor:default; color:var(--dim); }
+  .key.complex .f { font-style:italic; }
+  .legend { font-size:12px; color:var(--dim); margin-top:6px; }
+  #panel { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:800px){ #panel { grid-template-columns:1fr; } }
+  .ed { border:1px solid var(--line); border-radius:8px; padding:12px; } .ed h3 { margin:0 0 8px; font-size:13px; }
+  label.m { display:inline-flex; align-items:center; gap:4px; margin:2px 8px 2px 0; } select, input[type=text] { background:#12151a; color:var(--fg); border:1px solid #3a4152; border-radius:6px; padding:5px 7px; font:inherit; }
+  .fld { margin:7px 0; display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .fld > span { width:74px; color:var(--dim); }
+  pre#log { background:#0f1114; border:1px solid var(--line); border-radius:8px; padding:10px; min-height:120px; max-height:260px; overflow:auto; margin:10px 0 0; font:12px/1.5 ui-monospace,monospace; white-space:pre-wrap; }
+  progress { width:100%; height:10px; margin-top:8px; } table { border-collapse:collapse; width:100%; font-size:13px; } td,th { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .dim { color:var(--dim); } code { background:#12151a; padding:1px 5px; border-radius:4px; }
+  details summary { cursor:pointer; color:var(--dim); } .hidden { display:none; }
+</style>
+</head>
+<body>
+<header><h1>DK61SE keymap editor &amp; flasher</h1><span class="sub">Sinowealth-based Dierya DK61SE · edits the base layer and the Fn layer · unofficial</span></header>
+<main>
+  <div id="support"></div>
+
+  <section>
+    <h2>1 · Get the firmware</h2>
+    <div class="row">
+      <button id="btnRead" class="primary">Read from keyboard</button>
+      <button id="btnConnectIsp" class="hidden">Connect bootloader…</button>
+      <label class="row dim">or open a file: <input id="file" type="file" accept=".hex,.ihx,.bin"></label>
+      <button id="btnBackup" disabled>Download backup</button>
+    </div>
+    <div class="legend" id="fwInfo">No firmware loaded. Reading puts the keyboard briefly into its bootloader (it disappears for a few seconds), then it reboots.</div>
+    <progress id="prog" value="0" max="1" class="hidden"></progress>
+    <pre id="log"></pre>
+  </section>
+
+  <section id="editor" class="hidden">
+    <h2>2 · Edit keys</h2>
+    <div class="row" style="margin-bottom:8px">
+      <button id="btnPresetStock" title="/ · R Alt · Menu · R Ctrl as printed; Fn + them = arrows">Preset: stock (arrows on Fn)</button>
+      <button id="btnPresetArrows" title="/ · R Alt · Menu · R Ctrl = arrows; originals on Fn">Preset: arrows on the base layer</button>
+      <button id="btnResetAll">Discard all edits</button>
+      <span class="dim" id="editCount"></span>
+    </div>
+    <div id="kb"></div>
+    <div class="legend">Big text = normal press · small text = with <b>Fn</b> held · <span style="color:var(--warn)">orange</span> = edited · <i>italic</i> = stock special behaviour (lighting, Win-lock, …) that is kept unless you replace it.</div>
+    <div id="panel" class="hidden" style="margin-top:14px">
+      <div class="ed" id="edBase"></div><div class="ed" id="edFn"></div>
+    </div>
+  </section>
+
+  <section id="flashSec" class="hidden">
+    <h2>3 · Review &amp; flash</h2>
+    <div id="summary"></div>
+    <div class="row" style="margin-top:10px">
+      <label class="m"><input type="checkbox" id="ckBackup"> I have downloaded a backup of the original firmware</label>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button id="btnFlash" class="danger" disabled>Flash to keyboard</button>
+      <button id="btnExport">Download edited firmware (.hex)</button>
+    </div>
+    <div class="legend">Flashing erases and rewrites the keyboard's firmware area, then reads it back and verifies every byte before rebooting. If anything fails the keyboard stays in its bootloader — reconnect and flash your backup.</div>
+  </section>
+
+  <section>
+    <details><summary>Setup &amp; notes</summary>
+      <p>Run <code>./serve.sh</code> and open the URL it prints. It serves this page and starts a local helper that runs <code>sinowisp</code> for reading/flashing (localhost only, token-protected). The editor itself also works offline with a .hex file.</p>
+      <p><b>Linux:</b> install <code>70-dk61se.rules</code> (see README.md) so the helper can open the keyboard without root. Browsers cannot reach the bootloader themselves: it has no interrupt endpoint, so Linux never creates a hidraw node for it.</p>
+      <p>Only this exact keyboard / firmware layout is supported: the file is checked before anything is written (switch table, helper routine and keymap signature) and unknown images are refused.</p>
+    </details>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
