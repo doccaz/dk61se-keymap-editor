@@ -27,6 +27,11 @@ support, so the realistic way to change the layout is to patch the firmware. Thi
 wraps the patching in an editor that can't easily hurt you: it validates the image, shows exactly which bytes change,
 makes you take a backup and verifies every flash by reading it back.
 
+<p align="center">
+  <img src="docs/images/keyboard.jpg" alt="The Dierya DK61SE: a white 61-key keyboard with the Fn-layer functions printed on the front of the keys" width="85%"><br>
+  <sub>The DK61SE. The arrows are printed on the front of <code>/</code>, <code>R Alt</code>, <code>Menu</code> and <code>R Ctrl</code>: they only work with <b>Fn</b>.</sub>
+</p>
+
 ## What it does
 
 - 🎹 **Edit the base layer**: any key → any keyboard key, modifier combination or media key (volume, play/pause, mail, calculator…).
@@ -80,6 +85,16 @@ that runs sinowisp, and the page talks to the helper.
 | Keyboard | Dierya **DK61SE**, PCB `DK61SE-BYK901 REV:2.0` (2024/03/29), USB `258a:013b` |
 | MCU | marked `BYK909` (Sinowealth 8051 family) |
 | Tested on | Linux (openSUSE Tumbleweed), Chrome, sinowisp 2.x, one keyboard |
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/images/label.jpg" alt="The label on the underside: DIERYA DK61SE mechanical keyboard" width="320"><br><sub>Label on the underside</sub></td>
+    <td align="center"><img src="docs/images/chip.jpg" alt="Close-up of the MCU, marked BYK909, next to the VDD and GND pads" width="320"><br><sub>The MCU, marked <code>BYK909</code></sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/pcb.jpg" alt="The PCB, silkscreen DK61SE-BYK901 REV:2.0 2024/03/29, with the MCU at U1 and a six-pin header at J1" width="660"><br><sub>PCB <code>DK61SE-BYK901 REV:2.0</code> (2024/03/29): MCU at U1, six-pin header at J1</sub></td>
+  </tr>
+</table>
 
 Other Dierya/Sinowealth boards use different firmware layouts; the editor refuses anything it doesn't recognise.
 If you have another one, an issue with the USB IDs, PCB markings and a look at `docs/HOW-IT-WORKS.md` is the way to start.
