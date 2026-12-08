@@ -94,8 +94,11 @@ confirmed on hardware, the rest from the disassembly):
 
 The editor's **Live preview** uses report 9: it sends the working keymap (504 bytes), reads it back to verify, and restores
 the stored table when switched off. The permanent keymap (flash `0x6A00`) can only be changed through the ISP bootloader; report 9 gives a no-flash,
-non-persistent way to try a layout. Still open: whether the Fn layer follows the RAM table, how all-zero entries
-fall back to flash, and whether the vendor tool re-sends its table on every start.
+non-persistent way to try a layout. Behaviour tested on hardware: a normal press follows the RAM table; `Fn + key` runs the key's Fn case if it has one
+(the case writes its own fields, so it *ignores* the RAM table), and falls through to the base entry, hence the RAM
+table, if it has none; an all-zero entry **disables** the key (there is no fall-back to flash for individual entries).
+So the editor sends complete tables, and Fn-layer edits can only be tried by flashing. Still open: whether the vendor
+tool re-sends its table on every start.
 
 ## Reproducing the analysis
 
