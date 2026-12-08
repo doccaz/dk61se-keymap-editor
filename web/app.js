@@ -1,4 +1,4 @@
-import { PRESETS, presetEdits, FW_SIZE, LAYOUT, FN_KEY, baseIdx, fnVal, parse, applyEdits, describe, same, MODS, kbCodes, kbName, CONSUMER, parseIhex, toIhex, diffRegions, regionName, KEYMAP_BASE, FREE_START, FREE_END } from './core.js';
+import { keymapHex, PRESETS, presetEdits, FW_SIZE, LAYOUT, FN_KEY, baseIdx, fnVal, parse, applyEdits, describe, same, MODS, kbCodes, kbName, CONSUMER, parseIhex, toIhex, diffRegions, regionName, KEYMAP_BASE, FREE_START, FREE_END } from './core.js';
 import { Isp, WebHidTransport, enterIsp, hasFeature, NORMAL, ISP_IDS } from './isp.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,7 +20,7 @@ async function detectBridge() {
   try {
     const r = await api('/api/status'); if (!r.ok) throw new Error(r.status);
     const j = await r.json(); if (!j.sinowisp) throw new Error('sinowisp not found');
-    bridge.on = true;
+    bridge.on = true; $('ckLive').disabled = false;
     $('support').innerHTML = '<div class="banner ok">Connected to the local flasher helper (<code>' + j.sinowisp + '</code>). Read/flash run through it — no browser USB permissions needed.</div>';
   } catch (e) {
     if (!('hid' in navigator)) {
@@ -88,7 +88,7 @@ async function withIsp(fn) {
 }
 
 $('btnRead').onclick = async () => {
-  if (S.busy) return; busy(true);
+  if (S.busy) return; liveReset('Preview off (reading the firmware reboots the keyboard).'); busy(true);
   try {
     let fw;
     if (bridge.on) { log('Reading firmware via the helper (the keyboard will vanish for a moment)…'); fw = parseIhex(await bridgeJob('/api/read')); }
@@ -102,7 +102,7 @@ $('btnFlash').onclick = async () => {
   if (S.busy) return;
   const img = workingImage(); if (!img) return;
   if (!confirm('Flash the edited firmware to the keyboard now?')) return;
-  busy(true);
+  liveReset(); busy(true);
   try {
     log('--- FLASHING ---', 'ok');
     if (bridge.on) {
@@ -114,6 +114,7 @@ $('btnFlash').onclick = async () => {
       if (bad.length) throw new Error(`Post-flash read differs from the image at ${bad.length} byte(s), first 0x${bad[0].toString(16)}`);
     } else await withIsp((isp) => isp.writeCycle(img));
     log('Flash complete and verified. The keyboard has rebooted — test your keys. To undo, load the backup and flash it.', 'ok');
+    liveReset('Preview off (the keyboard rebooted after flashing).');
     S.origImg = img; S.orig = parse(img); S.edits = { base: new Map(), fn: new Map() }; render(); renderFw('keyboard (just flashed)');
   } catch (e) { log('FLASH FAILED: ' + e.message, 'bad'); log('The keyboard may be sitting in its bootloader. Use "Connect bootloader…" / flash your backup again.', 'bad'); }
   finally { busy(false); }
@@ -121,6 +122,7 @@ $('btnFlash').onclick = async () => {
 
 /* ------------------------------------------------------------------ firmware loading / export */
 async function load(img, name, fromDevice) {
+  if (live.on) { try { await livePush(new Map()); } catch (e) { /* replug resets it */ } liveReset('Preview off (new firmware loaded).'); }
   S.orig = parse(img); S.origImg = img; S.origName = name; S.edits = { base: new Map(), fn: new Map() }; S.sel = null; S.fromDevice = fromDevice; S.backedUp = false;
   $('ckBackup').checked = false; $('panel').classList.add('hidden');
   await renderFw(name);
@@ -164,6 +166,31 @@ function workingImage() {
 const short = (cfg) => describe(cfg).replace('Backspace', 'Bksp').replace('Page ', 'Pg').replace('Caps Lock', 'Caps').replace('Scroll Lock', 'ScrLk').replace('Delete', 'Del').replace('Insert', 'Ins');
 
 /* ------------------------------------------------------------------ rendering */
+/* ------------------------------------------------------------------ live preview (RAM override via vendor report 9) */
+const live = { on: false, timer: null, busy: false, dirty: false };
+const setLive = (t, cls = 'dim') => { const e = $('liveStatus'); e.textContent = t; e.className = cls; };
+async function livePush(overrides) {
+  const r = await api('/api/live', { method: 'POST', body: JSON.stringify({ table: keymapHex(S.orig.keymap, overrides) }), headers: { 'Content-Type': 'application/json' } });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+  if (!j.verified) throw new Error('the keyboard did not read back the same table');
+}
+function liveSchedule() { if (live.on) { clearTimeout(live.timer); live.timer = setTimeout(liveSync, 250); } }
+async function liveSync() {
+  if (live.busy) { live.dirty = true; return; }
+  live.busy = true;
+  try { await livePush(S.edits.base); setLive(`Live preview ON: ${S.edits.base.size} normal-layer edit(s) active on the keyboard (not saved; Fn-layer edits need a flash).`, 'ok'); }
+  catch (e) { setLive('Preview failed: ' + e.message, 'bad'); }
+  finally { live.busy = false; if (live.dirty) { live.dirty = false; liveSync(); } }
+}
+$('ckLive').onchange = async () => {
+  if ($('ckLive').checked) { live.on = true; await liveSync(); }
+  else {
+    live.on = false; clearTimeout(live.timer);
+    try { await livePush(new Map()); setLive('Preview off: the keyboard is back to its stored layout.'); } catch (e) { setLive('Could not restore: ' + e.message + ' (unplug and replug the keyboard to reset it)', 'bad'); }
+  }
+};
+function liveReset(msg) { live.on = false; clearTimeout(live.timer); $('ckLive').checked = false; if (msg) setLive(msg); }
+
 function renderKeys() {
   const kb = $('kb'); kb.innerHTML = '';
   for (const [r, row] of LAYOUT) {
@@ -187,7 +214,7 @@ function renderKeys() {
     kb.append(rowEl);
   }
   $('editCount').textContent = (S.edits.base.size + S.edits.fn.size) ? `${S.edits.base.size} base + ${S.edits.fn.size} Fn edits pending` : 'no edits yet';
-  renderSummary(); updateFlashState();
+  renderSummary(); updateFlashState(); liveSchedule();
 }
 function render() { renderKeys(); if (S.sel) renderPanel(); }
 

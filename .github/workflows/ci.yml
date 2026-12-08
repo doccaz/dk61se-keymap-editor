@@ -18,6 +18,8 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Unit tests (synthetic firmware image, 8051 emulator, fake bootloader)
         run: node test/test.mjs
+      - name: Helper tests (live-preview endpoints, access control)
+        run: python3 test/test_bridge.py
       - name: Syntax check
         run: |
           node --check web/app.js

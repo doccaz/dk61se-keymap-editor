@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { parse, simulateFn, applyEdits, diffRegions, describe, FW_SIZE, KEYMAP_BASE, FREE_START, FREE_END, baseIdx, fnVal, LAYOUT, runBlock, encodeBlock, parseIhex, toIhex, FN_DEFAULT, presetEdits, PRESETS, equivalent } from '../web/core.js';
+import { parse, simulateFn, applyEdits, diffRegions, describe, FW_SIZE, KEYMAP_BASE, FREE_START, FREE_END, baseIdx, fnVal, LAYOUT, runBlock, encodeBlock, parseIhex, toIhex, FN_DEFAULT, presetEdits, PRESETS, equivalent, keymapHex } from '../web/core.js';
 import { makeSynthImage } from './synth.mjs';
 import { Isp, WebHidTransport } from '../web/isp.js';
 import { FakeBoot } from './fake.mjs';
@@ -182,6 +182,16 @@ await t('random edit fuzz: every result parses, stays in bounds, and emulates to
     for (const k of keys) if (!want.has(k.idx) && !baseE.has(k.idx)) { const a = simulateFn(out, k.idx), b = simulateFn(stock, k.idx); assert.deepEqual(a, b, 'key ' + k.label); }
     for (let a = 0; a < FW_SIZE; a++) if (out[a] !== stock[a]) { const ok = (a >= KEYMAP_BASE && a < KEYMAP_BASE + 504) || (a >= FREE_START && a < FREE_END) || (a >= m.t1.entries[0].at && a < m.t1.defAt + 2); assert.ok(ok, 'stray write 0x' + a.toString(16)); }
   }
+});
+
+await t('live-preview table: keymapHex is exactly the 504-byte flash keymap, with overrides applied', () => {
+  const m = parse(stock);
+  assert.equal(keymapHex(m.keymap), Buffer.from(stock.slice(KEYMAP_BASE, KEYMAP_BASE + 504)).toString('hex'));
+  const hex = keymapHex(m.keymap, new Map([[baseIdx(1, 4), cfg(0x1b)]]));
+  assert.equal(hex.length, 1008);
+  const out = Buffer.from(hex, 'hex'); const i = baseIdx(1, 4) * 4;
+  assert.deepEqual([...out.slice(i, i + 4)], [0, 0, 0x1b, 0]);
+  const same = Buffer.from(keymapHex(m.keymap), 'hex'); out.fill(0, i, i + 4); same.fill(0, i, i + 4); assert.deepEqual(out, same);
 });
 
 /* ---------- ISP protocol against the fake bootloader ---------- */

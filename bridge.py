@@ -7,7 +7,7 @@ browsers (WebHID/WebUSB) cannot talk to it. sinowisp uses raw USB instead.
 Security: binds 127.0.0.1 only; every /api call needs the random token printed at start-up (passed in the URL
 fragment), a localhost Host header and no foreign Origin. One job at a time. Only writes images that pass checks here.
 """
-import argparse, json, os, re, secrets, shutil, subprocess, sys, tempfile, threading, time
+import argparse, fcntl, glob, json, os, re, secrets, shutil, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
@@ -63,6 +63,59 @@ def sanity(fw):
         raise ValueError('reset vector is not an LJMP')
     if fw[0x3a8c:0x3a94] != bytes([0xd0, 0x83, 0xd0, 0x82, 0xf8, 0xe4, 0x93, 0x70]):
         raise ValueError('switch helper missing: not the expected firmware')
+
+
+LIVE_LEN = 504   # vendor feature report 9: live (RAM, volatile) keymap override, 126 x [type, mod, key1, key2]
+
+
+def _hid_node():
+    """hidraw node of interface 1 of the keyboard in normal mode (the one with the vendor feature reports)."""
+    for h in sorted(glob.glob('/sys/class/hidraw/hidraw*')):
+        try:
+            u = open(h + '/device/uevent').read().upper()
+        except OSError:
+            continue
+        if '258A:0000013B' in u and 'INPUT1' in u:
+            return '/dev/' + os.path.basename(h)
+    return None
+
+
+def hid_get(rid, n):
+    node = _hid_node()
+    if not node:
+        raise OSError('keyboard not found in normal mode (is it in the bootloader or unplugged?)')
+    fd = os.open(node, os.O_RDWR)
+    try:
+        buf = bytearray(n + 1)
+        buf[0] = rid
+        r = fcntl.ioctl(fd, 0xC0004807 | ((n + 1) << 16), buf, True)   # HIDIOCGFEATURE
+        return bytes(buf[1:r])
+    finally:
+        os.close(fd)
+
+
+def hid_set(rid, data):
+    node = _hid_node()
+    if not node:
+        raise OSError('keyboard not found in normal mode (is it in the bootloader or unplugged?)')
+    fd = os.open(node, os.O_RDWR)
+    try:
+        b = bytes([rid]) + bytes(data)
+        fcntl.ioctl(fd, 0xC0004806 | (len(b) << 16), b, True)         # HIDIOCSFEATURE
+    finally:
+        os.close(fd)
+
+
+def live_set(table_hex):
+    """Write the live keymap table, read it back and compare. Returns True when the keyboard reports the same bytes."""
+    if not isinstance(table_hex, str) or not re.fullmatch(r'[0-9a-fA-F]{%d}' % (LIVE_LEN * 2), table_hex):
+        raise ValueError('table must be %d bytes of hex' % LIVE_LEN)
+    t = bytes.fromhex(table_hex)
+    if any(t[i] > 2 for i in range(0, LIVE_LEN, 4)):
+        raise ValueError('entry type must be 0, 1 or 2')
+    hid_set(9, t)
+    time.sleep(0.15)
+    return hid_get(9, LIVE_LEN) == t
 
 
 def run_job(job, args, after=None, tmp=None):
@@ -125,6 +178,15 @@ class H(BaseHTTPRequestHandler):
         if path.startswith('/api/'):
             if not self._api_ok():
                 return self._send(403, '{"error":"forbidden"}')
+            if path == '/api/live':
+                if not LOCK.acquire(blocking=False):
+                    return self._send(409, '{"error":"another job is running"}')
+                try:
+                    return self._send(200, json.dumps({'table': hid_get(9, LIVE_LEN).hex()}))
+                except Exception as e:  # noqa
+                    return self._send(503, json.dumps({'error': str(e)}))
+                finally:
+                    LOCK.release()
             if path == '/api/status':
                 return self._send(200, json.dumps({'ok': True, 'sinowisp': find_sinowisp(), 'device': DEVICE}))
             m = re.fullmatch(r'/api/job/(\w+)', path)
@@ -147,6 +209,21 @@ class H(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if not path.startswith('/api/') or not self._api_ok():
             return self._send(403, '{"error":"forbidden"}')
+        if path == '/api/live':
+            if not LOCK.acquire(blocking=False):
+                return self._send(409, '{"error":"another job is running"}')
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                if n <= 0 or n > 4096:
+                    raise ValueError('bad body size')
+                ok = live_set(json.loads(self.rfile.read(n))['table'])
+                return self._send(200, json.dumps({'verified': ok}))
+            except ValueError as e:
+                return self._send(400, json.dumps({'error': str(e)}))
+            except Exception as e:  # noqa
+                return self._send(503, json.dumps({'error': str(e)}))
+            finally:
+                LOCK.release()
         sw = find_sinowisp()
         if not sw:
             return self._send(500, '{"error":"sinowisp binary not found (set DK61_SINOWISP)"}')

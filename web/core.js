@@ -314,3 +314,8 @@ export function presetEdits(model, id) {
   }
   return { base, fn, keys: ARROW_KEYS.map(([c, r]) => ({ idx: baseIdx(c, r), val: fnVal(c, r) })) };
 }
+
+/** Hex of the 126-entry base keymap, as sent to the keyboard's live-override report (504 bytes). */
+export function keymapHex(keymap, overrides = new Map()) {
+  return keymap.map((c, i) => { const e = overrides.get(i) || c; return [e.type, e.mod, e.k1, e.k2].map((v) => v.toString(16).padStart(2, '0')).join(''); }).join('');
+}

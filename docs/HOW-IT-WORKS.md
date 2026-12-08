@@ -92,7 +92,8 @@ confirmed on hardware, the rest from the disassembly):
 | 11 | 126 | set | one byte per key, probably per-key lighting. Not decoded. |
 | 12 | 1920 | set | not decoded (macros / animations?). |
 
-The permanent keymap (flash `0x6A00`) can only be changed through the ISP bootloader; report 9 gives a no-flash,
+The editor's **Live preview** uses report 9: it sends the working keymap (504 bytes), reads it back to verify, and restores
+the stored table when switched off. The permanent keymap (flash `0x6A00`) can only be changed through the ISP bootloader; report 9 gives a no-flash,
 non-persistent way to try a layout. Still open: whether the Fn layer follows the RAM table, how all-zero entries
 fall back to flash, and whether the vendor tool re-sends its table on every start.
 

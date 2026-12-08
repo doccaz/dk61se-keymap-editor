@@ -39,6 +39,9 @@ makes you take a backup and verifies every flash by reading it back.
   Stock keys with special logic (lighting, Win-lock, Mac/Win mode) are kept unless you replace them.
 - ⚡ **Two presets**: *Stock* (arrows on Fn) and **Arrows on the base layer** (`/ → ↑`, `R Alt → ←`, `Menu → ↓`,
   `R Ctrl → →`, the original keys move to `Fn + key`). Switch back and forth any time.
+- 👀 **Live preview, no flashing**: tick *Live preview* and the keyboard types your normal-layer edits immediately (through
+  the firmware's own RAM keymap override, vendor report 9). Nothing is written to flash; unticking it or unplugging the
+  keyboard undoes it. Fn-layer edits can't be previewed. Try a layout for a day, then flash it.
 - 🔍 **Review before flashing**: every change listed, plus the exact byte counts per region; everything else stays
   byte-for-byte identical.
 - 🛟 **Safe flashing**: reads the firmware first, offers a backup, refuses unknown firmware, verifies the write by reading
@@ -59,7 +62,8 @@ makes you take a backup and verifies every flash by reading it back.
    ```
    ./serve.sh
    ```
-4. **Read from keyboard** → pick a preset or click keys → **Download backup** → tick the confirmation → **Flash**.
+4. **Read from keyboard** → pick a preset or click keys (tick **Live preview** to try normal-layer changes right away) →
+   **Download backup** → tick the confirmation → **Flash**.
 
 No keyboard at hand? Open a `.hex` dump in the page (or just click around) to explore offline.
 
